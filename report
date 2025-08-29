@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>TRPG 卓報告ジェネレーター</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    label { display: block; margin-top: 10px; }
+    textarea, input { width: 100%; }
+    textarea { height: 100px; }
+    .result { border: 1px solid #aaa; padding: 10px; margin-top: 20px; white-space: pre-wrap; background: #f9f9f9; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>TRPG 卓報告ジェネレーター</h1>
+
+  <form id="reportForm">
+    <label>シナリオ名：<input type="text" id="scenario"></label>
+    <label>PL名：<input type="text" id="pl"></label>
+    <label>PC名：<input type="text" id="pc"></label>
+    <label>エンド名：<input type="text" id="end"></label>
+    <label>その他メモ：</label>
+    <textarea id="memo"></textarea>
+    <button type="button" onclick="generate()">卓報告を生成</button>
+  </form>
+
+  <h2>生成された卓報告</h2>
+  <div class="result" id="output"></div>
+  <button type="button" onclick="copyText()">コピーする</button>
+
+  <script>
+    function generate() {
+      const scenario = document.getElementById("scenario").value || "未入力";
+      const pl = document.getElementById("pl").value || "未入力";
+      const pc = document.getElementById("pc").value || "未入力";
+      const end = document.getElementById("end").value || "未入力";
+      const memo = document.getElementById("memo").value || "";
+
+      const template = 
+`【シナリオ】${scenario}
+【PL】${pl}
+【PC】${pc}
+【エンド】${end}
+
+【メモ】
+${memo}`;
+
+      document.getElementById("output").textContent = template;
+    }
+
+    function copyText() {
+      const text = document.getElementById("output").textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("コピーしました！");
+      });
+    }
+  </script>
+</body>
+</html>
